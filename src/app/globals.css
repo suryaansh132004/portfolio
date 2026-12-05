@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #000000;
+    --bg-card: #0E0E0E;
+    --bg-card-header: #141414;
+    --border-default: #232323;
+    --border-champagne: #EACEAA;
+    --accent-yellow: #F2B705;
+    --accent-blue: #4FA8E0;
+    --code-green: #6A9955;
+    --warning-red: #E24B4A;
+    --warning-border: #A32D2D;
+    --text-heading: #EDEEE9;
+    --text-body: #CBD3CC;
+    --text-sage: #7FA599;
+    --text-muted: #6A6A6A;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-body);
+    font-family: var(--font-mono), monospace;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom dark editor scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232323;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Blinking terminal cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+
+/* Scroll-reveal: one subtle fade/translate (opacity + transform only, no layout shift) */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Visible keyboard focus for the new interactive sections */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+/* sudo easter egg */
+[data-sudo="on"] ::selection {
+  background: #F2B705;
+  color: #000000;
+}
